@@ -1,0 +1,491 @@
+/**
+ * EPHEMERIS — Editorial Masthead, Folio Grids & Responsive Layout
+ */
+
+.container {
+  width: 100%;
+  max-width: var(--max-width);
+  margin: 0 auto;
+  padding-inline: clamp(1rem, 3vw, 2.5rem);
+}
+
+/* Sticky Masthead */
+.masthead {
+  position: sticky;
+  top: 0;
+  z-index: 400;
+  height: var(--header-height);
+  background: color-mix(in srgb, var(--bg-canvas) 90%, transparent);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border-bottom: 1px solid var(--rule-hairline);
+}
+
+.masthead-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-4);
+  height: 100%;
+}
+
+.brand-mark {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.7rem;
+  text-decoration: none;
+  color: var(--ink-primary);
+  flex-shrink: 0;
+}
+
+.brand-mark svg {
+  width: 28px;
+  height: 28px;
+  color: var(--accent-brass);
+}
+
+.brand-wordmark {
+  display: flex;
+  flex-direction: column;
+  line-height: 1.05;
+}
+
+.brand-title {
+  font-family: var(--font-serif);
+  font-size: 1.25rem;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+.brand-sub {
+  font-family: var(--font-mono);
+  font-size: 0.64rem;
+  letter-spacing: 0.11em;
+  text-transform: uppercase;
+  color: var(--ink-muted);
+}
+
+/* Chapter Navigation Links */
+.masthead-nav {
+  display: flex;
+  align-items: center;
+  gap: 0.25rem;
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+
+.masthead-nav::-webkit-scrollbar {
+  display: none;
+}
+
+.nav-chapter {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  padding: 0.42rem 0.72rem;
+  font-size: 0.8125rem;
+  font-weight: 500;
+  color: var(--ink-secondary);
+  text-decoration: none;
+  border-radius: var(--radius-sm);
+  white-space: nowrap;
+  transition: color 180ms ease, background-color 180ms ease;
+}
+
+.nav-chapter .roman {
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-size: 0.88rem;
+  color: var(--accent-brass);
+}
+
+.nav-chapter:hover,
+.nav-chapter.is-active {
+  color: var(--ink-primary);
+  background: var(--accent-brass-soft);
+}
+
+.masthead-actions {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  flex-shrink: 0;
+}
+
+/* Live Observatory Ephemeris Ribbon below Masthead */
+.telemetry-ribbon {
+  border-bottom: 1px solid var(--rule-hairline);
+  background: var(--bg-paper);
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  color: var(--ink-secondary);
+}
+
+.telemetry-ribbon-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 0.6rem 1.5rem;
+  padding-block: 0.52rem;
+}
+
+.telemetry-group {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.45rem 1.25rem;
+}
+
+.telemetry-datum {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 0.4rem;
+  white-space: nowrap;
+}
+
+.telemetry-datum .k {
+  color: var(--ink-muted);
+  text-transform: uppercase;
+  font-size: 0.67rem;
+  letter-spacing: 0.08em;
+}
+
+.telemetry-datum .v {
+  color: var(--ink-primary);
+  font-weight: 500;
+}
+
+/* Hero Editorial Folio */
+.hero-folio {
+  padding-block: clamp(2.5rem, 5.5vw, 4.5rem) clamp(2rem, 4vw, 3.5rem);
+  border-bottom: 1px solid var(--rule-hairline);
+}
+
+.hero-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+  gap: clamp(2rem, 4.5vw, 4.5rem);
+  align-items: center;
+}
+
+.hero-copy {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+}
+
+.hero-title {
+  margin-top: 0.15rem;
+}
+
+.hero-title em {
+  font-style: italic;
+  font-weight: 400;
+  color: var(--accent-brass);
+}
+
+.hero-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.75rem;
+  margin-top: 0.4rem;
+}
+
+.hero-facts {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--space-4);
+  margin-top: var(--space-4);
+  padding-top: var(--space-4);
+  border-top: 1px solid var(--rule-hairline);
+}
+
+.hero-fact-val {
+  font-family: var(--font-serif);
+  font-size: 1.65rem;
+  font-weight: 500;
+  color: var(--ink-primary);
+  line-height: 1.1;
+}
+
+.hero-fact-label {
+  margin-top: 0.2rem;
+  font-size: 0.76rem;
+  color: var(--ink-muted);
+}
+
+/* Archival Plate Frame */
+.engraving-frame {
+  position: relative;
+  background: var(--bg-paper);
+  padding: 0.75rem;
+  border: 1px solid var(--rule-strong);
+  box-shadow: var(--shadow-plate);
+}
+
+.engraving-frame::after {
+  content: '';
+  position: absolute;
+  inset: 5px;
+  border: 1px solid var(--rule-hairline);
+  pointer-events: none;
+}
+
+.engraving-frame img {
+  width: 100%;
+  height: auto;
+  display: block;
+  filter: var(--plate-filter);
+  mix-blend-mode: var(--plate-blend);
+  transition: filter 260ms ease;
+}
+
+.engraving-caption {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 1rem;
+  margin-top: 0.65rem;
+  padding-top: 0.5rem;
+  border-top: 1px solid var(--rule-hairline);
+  font-family: var(--font-mono);
+  font-size: 0.69rem;
+  letter-spacing: 0.06em;
+  color: var(--ink-muted);
+}
+
+/* Chapter Sections */
+.chapter-section {
+  padding-block: clamp(2.75rem, 5vw, 4.75rem);
+  border-bottom: 1px solid var(--rule-hairline);
+  scroll-margin-top: calc(var(--header-height) + 1rem);
+}
+
+.chapter-header {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: var(--space-4) var(--space-6);
+  margin-bottom: var(--space-6);
+  padding-bottom: var(--space-4);
+  border-bottom: 1px solid var(--rule-hairline);
+}
+
+.chapter-heading-group {
+  display: flex;
+  flex-direction: column;
+  gap: 0.45rem;
+  max-width: 66ch;
+}
+
+.chapter-meta {
+  font-family: var(--font-mono);
+  font-size: 0.74rem;
+  color: var(--ink-muted);
+  text-align: right;
+}
+
+/* Observatory Instrument Split Viewports */
+.instrument-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1.55fr) minmax(300px, 0.75fr);
+  gap: var(--space-5);
+  align-items: start;
+}
+
+.instrument-layout--even {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.instrument-layout--reverse {
+  grid-template-columns: minmax(300px, 0.85fr) minmax(0, 1.45fr);
+}
+
+.stage-panel {
+  background: var(--bg-paper);
+  border: 1px solid var(--rule-strong);
+  box-shadow: var(--shadow-plate);
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  max-width: 100%;
+}
+
+.stage-toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 0.6rem 1rem;
+  padding: 0.75rem 1rem;
+  background: var(--bg-instrument);
+  border-bottom: 1px solid var(--rule-hairline);
+}
+
+.stage-canvas-wrap {
+  position: relative;
+  width: 100%;
+  background: var(--bg-canvas-sky);
+  overflow: hidden;
+  user-select: none;
+  touch-action: none;
+}
+
+.stage-canvas-wrap--paper {
+  background: var(--bg-paper);
+}
+
+.stage-canvas-wrap canvas {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+.stage-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 0.75rem 1.25rem;
+  padding: 0.72rem 1rem;
+  background: var(--bg-instrument);
+  border-top: 1px solid var(--rule-hairline);
+  font-size: 0.78rem;
+  color: var(--ink-secondary);
+}
+
+.dossier-panel {
+  background: var(--bg-paper);
+  border: 1px solid var(--rule-hairline);
+  padding: 1.25rem 1.35rem;
+  display: flex;
+  flex-direction: column;
+  gap: 1.15rem;
+  min-width: 0;
+  max-width: 100%;
+}
+
+/* Colophon Footer */
+.colophon-footer {
+  padding-block: var(--space-7) var(--space-6);
+  background: var(--bg-recessed);
+}
+
+.colophon-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr) 210px;
+  gap: var(--space-6);
+  align-items: start;
+}
+
+.colophon-bottom {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 1rem;
+  margin-top: var(--space-6);
+  padding-top: var(--space-4);
+  border-top: 1px solid var(--rule-hairline);
+  font-family: var(--font-mono);
+  font-size: 0.73rem;
+  color: var(--ink-muted);
+}
+
+/* Responsive Breakpoints */
+@media (max-width: 1080px) {
+  .hero-grid,
+  .instrument-layout,
+  .instrument-layout--even,
+  .instrument-layout--reverse,
+  .colophon-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .chapter-meta {
+    text-align: left;
+  }
+
+  .colophon-plate-wrap {
+    max-width: 240px;
+  }
+}
+
+@media (max-width: 780px) {
+  .masthead-nav {
+    display: none;
+  }
+
+  .hero-facts {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: var(--space-3);
+  }
+
+  .hero-fact-val {
+    font-size: 1.3rem;
+  }
+}
+
+@media (max-width: 640px) {
+  .masthead-inner {
+    gap: 0.45rem;
+  }
+
+  .brand-mark {
+    gap: 0.45rem;
+  }
+
+  .brand-mark svg {
+    width: 24px;
+    height: 24px;
+  }
+
+  .brand-title {
+    font-size: 1.02rem;
+    letter-spacing: 0.1em;
+  }
+
+  .brand-sub,
+  #header-share-btn,
+  #cmd-open-btn .cmd-kbd {
+    display: none;
+  }
+
+  .masthead-actions {
+    gap: 0.35rem;
+  }
+
+  .masthead-actions .btn--sm {
+    padding: 0.3rem 0.5rem;
+    font-size: 0.72rem;
+  }
+
+  .masthead-actions .segmented button {
+    padding: 0.25rem 0.42rem;
+    font-size: 0.69rem;
+  }
+}
+
+@media (max-width: 520px) {
+  .hero-facts {
+    grid-template-columns: 1fr;
+  }
+
+  .telemetry-ribbon-inner {
+    font-size: 0.7rem;
+    gap: 0.35rem 0.85rem;
+  }
+
+  .stage-toolbar,
+  .stage-footer {
+    padding: 0.6rem 0.75rem;
+  }
+
+  .dossier-panel {
+    padding: 1rem;
+  }
+}

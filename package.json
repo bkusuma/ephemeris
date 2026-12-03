@@ -1,0 +1,17 @@
+{
+  "name": "ephemeris-celestial-observatory",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "EPHEMERIS — A Living Observatory & Interactive Celestial Atlas engineered strictly for free static GitHub Pages hosting.",
+  "license": "MIT",
+  "scripts": {
+    "test": "node --test tests/astronomy.test.mjs tests/physics.test.mjs",
+    "audit:pages": "node tests/site-audit.mjs",
+    "verify": "npm test && npm run audit:pages",
+    "serve": "python3 -m http.server 8080 --directory docs"
+  },
+  "engines": {
+    "node": ">=20.0.0"
+  }
+}

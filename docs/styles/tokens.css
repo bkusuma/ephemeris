@@ -1,0 +1,124 @@
+/**
+ * EPHEMERIS — Curated HSL Design Tokens
+ * Three authentic observatory viewing themes:
+ *   1. vellum    — Warm archival rag paper & iron-gall ink (default daylight print aesthetic)
+ *   2. starlight — Deep nocturnal slate-navy & antique brass (strictly zero purple/violet)
+ *   3. red       — Dark-adapted astronomical red-light mode (preserves scotopic night vision)
+ */
+
+:root,
+[data-theme="vellum"] {
+  --bg-canvas: hsl(38, 30%, 95%);
+  --bg-paper: hsl(38, 35%, 98%);
+  --bg-recessed: hsl(36, 22%, 90%);
+  --bg-instrument: hsl(37, 26%, 93%);
+  --bg-canvas-sky: hsl(214, 34%, 11%);
+
+  --ink-primary: hsl(216, 28%, 12%);
+  --ink-secondary: hsl(216, 14%, 35%);
+  --ink-muted: hsl(216, 10%, 50%);
+  --ink-inverse: hsl(38, 32%, 96%);
+
+  --accent-brass: hsl(34, 62%, 38%);
+  --accent-brass-soft: hsla(34, 62%, 38%, 0.12);
+  --accent-prussian: hsl(210, 48%, 26%);
+  --accent-prussian-soft: hsla(210, 48%, 26%, 0.10);
+  --accent-vermilion: hsl(11, 64%, 44%);
+  --accent-vermilion-soft: hsla(11, 64%, 44%, 0.11);
+  --accent-sage: hsl(154, 28%, 32%);
+
+  --rule-hairline: hsla(216, 22%, 14%, 0.13);
+  --rule-strong: hsla(216, 24%, 14%, 0.28);
+  --rule-brass: hsla(34, 54%, 38%, 0.36);
+
+  --shadow-plate: 0 1px 2px hsla(216, 30%, 10%, 0.05), 0 10px 28px -12px hsla(216, 30%, 10%, 0.10);
+  --shadow-modal: 0 24px 64px -16px hsla(216, 32%, 8%, 0.28);
+  --grain-opacity: 0.036;
+  --plate-filter: none;
+  --plate-blend: multiply;
+}
+
+[data-theme="starlight"] {
+  --bg-canvas: hsl(218, 28%, 9%);
+  --bg-paper: hsl(218, 24%, 12.5%);
+  --bg-recessed: hsl(219, 30%, 7%);
+  --bg-instrument: hsl(218, 26%, 10.5%);
+  --bg-canvas-sky: hsl(220, 34%, 6%);
+
+  --ink-primary: hsl(38, 28%, 91%);
+  --ink-secondary: hsl(36, 13%, 68%);
+  --ink-muted: hsl(216, 11%, 50%);
+  --ink-inverse: hsl(218, 28%, 9%);
+
+  --accent-brass: hsl(36, 66%, 58%);
+  --accent-brass-soft: hsla(36, 66%, 58%, 0.14);
+  --accent-prussian: hsl(204, 52%, 62%);
+  --accent-prussian-soft: hsla(204, 52%, 62%, 0.13);
+  --accent-vermilion: hsl(13, 72%, 60%);
+  --accent-vermilion-soft: hsla(13, 72%, 60%, 0.14);
+  --accent-sage: hsl(156, 34%, 52%);
+
+  --rule-hairline: hsla(38, 22%, 86%, 0.11);
+  --rule-strong: hsla(38, 24%, 86%, 0.24);
+  --rule-brass: hsla(36, 60%, 58%, 0.34);
+
+  --shadow-plate: 0 1px 2px hsla(0, 0%, 0%, 0.3), 0 14px 36px -14px hsla(0, 0%, 0%, 0.55);
+  --shadow-modal: 0 28px 72px -12px hsla(0, 0%, 0%, 0.72);
+  --grain-opacity: 0.025;
+  --plate-filter: invert(0.89) sepia(0.24) hue-rotate(175deg) brightness(0.92) contrast(1.06);
+  --plate-blend: normal;
+}
+
+[data-theme="red"] {
+  --bg-canvas: hsl(2, 22%, 6%);
+  --bg-paper: hsl(2, 20%, 9.5%);
+  --bg-recessed: hsl(2, 26%, 4.5%);
+  --bg-instrument: hsl(2, 22%, 7.5%);
+  --bg-canvas-sky: hsl(2, 28%, 4%);
+
+  --ink-primary: hsl(5, 76%, 56%);
+  --ink-secondary: hsl(5, 50%, 44%);
+  --ink-muted: hsl(5, 36%, 32%);
+  --ink-inverse: hsl(2, 24%, 6%);
+
+  --accent-brass: hsl(7, 78%, 54%);
+  --accent-brass-soft: hsla(7, 78%, 54%, 0.14);
+  --accent-prussian: hsl(4, 62%, 48%);
+  --accent-prussian-soft: hsla(4, 62%, 48%, 0.14);
+  --accent-vermilion: hsl(8, 86%, 58%);
+  --accent-vermilion-soft: hsla(8, 86%, 58%, 0.16);
+  --accent-sage: hsl(4, 52%, 42%);
+
+  --rule-hairline: hsla(5, 65%, 48%, 0.16);
+  --rule-strong: hsla(5, 68%, 50%, 0.32);
+  --rule-brass: hsla(5, 75%, 52%, 0.42);
+
+  --shadow-plate: 0 8px 28px -12px hsla(0, 0%, 0%, 0.68);
+  --shadow-modal: 0 28px 72px -12px hsla(0, 0%, 0%, 0.85);
+  --grain-opacity: 0.018;
+  --plate-filter: invert(0.92) sepia(1) saturate(4.5) hue-rotate(324deg) brightness(0.62) contrast(1.1);
+  --plate-blend: normal;
+}
+
+:root {
+  --font-serif: 'Cormorant Garamond', 'Iowan Old Style', 'Palatino Linotype', 'Book Antiqua', Georgia, serif;
+  --font-sans: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, 'SFMono-Regular', Menlo, Consolas, monospace;
+
+  --radius-xs: 2px;
+  --radius-sm: 4px;
+  --radius-md: 6px;
+
+  --space-1: 0.25rem;
+  --space-2: 0.5rem;
+  --space-3: 0.75rem;
+  --space-4: 1rem;
+  --space-5: 1.5rem;
+  --space-6: 2rem;
+  --space-7: 3rem;
+  --space-8: 4.5rem;
+
+  --max-width: 1360px;
+  --header-height: 64px;
+  --ease-editorial: cubic-bezier(0.22, 1, 0.36, 1);
+}

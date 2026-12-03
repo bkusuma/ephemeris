@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="vellum">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>404 — Uncharted Coordinates · EPHEMERIS</title>
+  <meta name="robots" content="noindex" />
+  <style>
+    :root {
+      --bg: hsl(38, 30%, 95%);
+      --paper: hsl(38, 35%, 98%);
+      --ink: hsl(216, 28%, 12%);
+      --muted: hsl(216, 12%, 44%);
+      --brass: hsl(34, 62%, 38%);
+      --rule: hsla(216, 22%, 14%, 0.16);
+    }
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg: hsl(218, 28%, 9%);
+        --paper: hsl(218, 24%, 13%);
+        --ink: hsl(38, 28%, 91%);
+        --muted: hsl(36, 12%, 64%);
+        --brass: hsl(36, 66%, 58%);
+        --rule: hsla(38, 24%, 86%, 0.14);
+      }
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      display: grid;
+      place-items: center;
+      padding: 2rem 1.25rem;
+      background: var(--bg);
+      color: var(--ink);
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      line-height: 1.6;
+    }
+    main {
+      max-width: 540px;
+      width: 100%;
+      background: var(--paper);
+      border: 1px solid var(--rule);
+      padding: 2.5rem 2.25rem;
+      text-align: center;
+    }
+    .eyebrow {
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 0.74rem;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--brass);
+      margin-bottom: 0.75rem;
+    }
+    h1 {
+      margin: 0 0 0.75rem;
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-weight: 500;
+      font-size: 2.3rem;
+      line-height: 1.12;
+    }
+    p {
+      margin: 0 0 1.5rem;
+      color: var(--muted);
+      font-size: 0.94rem;
+    }
+    .path-code {
+      display: inline-block;
+      padding: 0.2rem 0.55rem;
+      margin-bottom: 1.5rem;
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 0.78rem;
+      border: 1px solid var(--rule);
+      color: var(--ink);
+      word-break: break-all;
+    }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 0.62rem 1.35rem;
+      background: var(--ink);
+      color: var(--bg);
+      text-decoration: none;
+      font-size: 0.85rem;
+      font-weight: 500;
+      border-radius: 4px;
+    }
+    .btn:hover { background: var(--brass); }
+  </style>
+</head>
+<body>
+  <main>
+    <svg width="46" height="46" viewBox="0 0 36 36" fill="none" stroke="currentColor" stroke-width="1.3" style="color:var(--brass);margin:0 auto 1rem;" aria-hidden="true">
+      <circle cx="18" cy="18" r="14.5" />
+      <circle cx="18" cy="15.5" r="6.8" />
+      <line x1="7.5" y1="25.5" x2="28.5" y2="10.5" />
+      <circle cx="18" cy="18" r="2" fill="currentColor" />
+    </svg>
+    <div class="eyebrow">HTTP 404 · Off the Celestial Chart</div>
+    <h1>Uncharted Coordinates</h1>
+    <p>The requested observatory page does not exist on this static GitHub Pages deployment.</p>
+    <div class="path-code" id="missing-path"></div>
+    <div>
+      <a class="btn" id="home-link" href="./">Return to Observatory</a>
+    </div>
+  </main>
+  <script>
+    (function () {
+      var pathEl = document.getElementById('missing-path');
+      var linkEl = document.getElementById('home-link');
+      var pathname = window.location.pathname || '/';
+      if (pathEl) pathEl.textContent = pathname;
+      // Preserve GitHub Pages project subpath (<user>.github.io/<repo>/) cleanly
+      var segs = pathname.split('/').filter(Boolean);
+      var isGhPages = /\.github\.io$/i.test(window.location.hostname);
+      var root = isGhPages && segs.length > 0 ? '/' + segs[0] + '/' : '/';
+      if (linkEl) linkEl.setAttribute('href', root);
+    })();
+  </script>
+</body>
+</html>

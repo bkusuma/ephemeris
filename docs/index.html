@@ -1,0 +1,712 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="vellum">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>EPHEMERIS — A Living Observatory &amp; Interactive Celestial Atlas</title>
+  <meta name="description" content="A museum-grade, 100% static interactive celestial observatory: J2000.0 Keplerian heliocentric orrery, stereographic planisphere with SVG export, symplectic N-body gravity sandbox, Hohmann transfer planner, lunar ephemeris, solar analemma, and local-first observing journal — engineered for free GitHub Pages." />
+  <meta name="theme-color" content="#f4efe4" />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="EPHEMERIS — A Living Observatory &amp; Interactive Celestial Atlas" />
+  <meta property="og:description" content="Real-time Keplerian orbital mechanics, live star cartography, symplectic N-body simulations, lunar phase lithography, and local-first observing logs — running 100% client-side on static GitHub Pages." />
+  <meta property="og:image" content="./assets/plates/celestial-sphere.webp" />
+  <meta name="twitter:card" content="summary_large_image" />
+
+  <link rel="icon" type="image/svg+xml" href="./assets/icons/favicon.svg" />
+  <link rel="apple-touch-icon" href="./assets/icons/icon-192.png" />
+  <link rel="manifest" href="./manifest.webmanifest" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600&display=swap" rel="stylesheet" />
+
+  <!-- Anti-FOUC theme hydration before first paint -->
+  <script>
+    (function () {
+      try {
+        var m = window.location.hash.match(/(?:^|[#&])th=(vellum|starlight|red)(?:&|$)/);
+        var th = m && m[1];
+        if (!th) {
+          var saved = JSON.parse(localStorage.getItem('ephemeris.prefs.v1') || '{}');
+          if (saved.theme === 'vellum' || saved.theme === 'starlight' || saved.theme === 'red') th = saved.theme;
+        }
+        if (th) document.documentElement.setAttribute('data-theme', th);
+      } catch (e) {}
+    })();
+  </script>
+
+  <link rel="stylesheet" href="./styles/tokens.css" />
+  <link rel="stylesheet" href="./styles/base.css" />
+  <link rel="stylesheet" href="./styles/layout.css" />
+  <link rel="stylesheet" href="./styles/components.css" />
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebApplication",
+    "name": "EPHEMERIS — Living Observatory & Interactive Celestial Atlas",
+    "applicationCategory": "EducationalApplication",
+    "operatingSystem": "Any modern web browser",
+    "isAccessibleForFree": true,
+    "description": "100% client-side astronomical ephemeris, stereographic planisphere, symplectic N-body gravity sandbox, Hohmann transfer planner, and IndexedDB field journal engineered strictly for static GitHub Pages hosting."
+  }
+  </script>
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to Observatory Content</a>
+
+  <!-- Sticky Archival Masthead -->
+  <header class="masthead" role="banner">
+    <div class="container masthead-inner">
+      <a class="brand-mark" href="#top" aria-label="EPHEMERIS Home">
+        <svg viewBox="0 0 36 36" fill="none" stroke="currentColor" stroke-width="1.35" aria-hidden="true">
+          <circle cx="18" cy="18" r="14.5" />
+          <circle cx="18" cy="18" r="11.2" opacity="0.55" />
+          <circle cx="18" cy="15.5" r="6.8" />
+          <line x1="3.5" y1="18" x2="32.5" y2="18" opacity="0.45" />
+          <line x1="18" y1="3.5" x2="18" y2="32.5" opacity="0.45" />
+          <line x1="7.5" y1="25.5" x2="28.5" y2="10.5" stroke-width="1.6" />
+          <circle cx="18" cy="18" r="2" fill="currentColor" />
+        </svg>
+        <span class="brand-wordmark">
+          <span class="brand-title">Ephemeris</span>
+          <span class="brand-sub">Celestial Atlas · Static Observatory</span>
+        </span>
+      </a>
+
+      <nav class="masthead-nav" aria-label="Observatory Chapters">
+        <a class="nav-chapter is-active" href="#chapter-orrery" data-chapter="chapter-orrery"><span class="roman">I.</span> Orrery</a>
+        <a class="nav-chapter" href="#chapter-planisphere" data-chapter="chapter-planisphere"><span class="roman">II.</span> Sky Chart</a>
+        <a class="nav-chapter" href="#chapter-gravity" data-chapter="chapter-gravity"><span class="roman">III.</span> Gravity Lab</a>
+        <a class="nav-chapter" href="#chapter-almanac" data-chapter="chapter-almanac"><span class="roman">IV.</span> Almanac</a>
+        <a class="nav-chapter" href="#chapter-journal" data-chapter="chapter-journal"><span class="roman">V.</span> Journal</a>
+        <a class="nav-chapter" href="#chapter-colophon" data-chapter="chapter-colophon"><span class="roman">VI.</span> Colophon</a>
+      </nav>
+
+      <div class="masthead-actions">
+        <button type="button" class="btn btn--sm" id="cmd-open-btn" aria-label="Open quick search command palette">
+          <span>Search</span>
+          <span class="cmd-kbd">⌘K</span>
+        </button>
+
+        <div class="segmented" role="group" aria-label="Observatory visual theme">
+          <button type="button" data-theme-pick="vellum" aria-pressed="true" title="Archival Vellum daylight print mode">Vellum</button>
+          <button type="button" data-theme-pick="starlight" aria-pressed="false" title="Starlight Ink nocturnal mode">Starlight</button>
+          <button type="button" data-theme-pick="red" aria-pressed="false" title="Red-Light dark adaptation mode for stargazing">Red</button>
+        </div>
+
+        <button type="button" class="btn btn--sm btn--ghost" id="header-share-btn" title="Copy stateless URL-hash permalink">Share</button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Mobile Horizontal Chapter Rail -->
+  <nav class="mobile-chapter-bar" aria-label="Mobile chapter navigation">
+    <a class="nav-chapter" href="#chapter-orrery"><span class="roman">I.</span> Orrery</a>
+    <a class="nav-chapter" href="#chapter-planisphere"><span class="roman">II.</span> Sky Chart</a>
+    <a class="nav-chapter" href="#chapter-gravity"><span class="roman">III.</span> Gravity</a>
+    <a class="nav-chapter" href="#chapter-almanac"><span class="roman">IV.</span> Almanac</a>
+    <a class="nav-chapter" href="#chapter-journal"><span class="roman">V.</span> Journal</a>
+    <a class="nav-chapter" href="#chapter-colophon"><span class="roman">VI.</span> Colophon</a>
+  </nav>
+
+  <!-- Live Astronomical Telemetry Ribbon -->
+  <div class="telemetry-ribbon" aria-label="Live observatory telemetry">
+    <div class="container telemetry-ribbon-inner">
+      <div class="telemetry-group">
+        <span class="telemetry-datum"><span class="k">UTC</span> <span class="v" id="rib-utc">—</span></span>
+        <span class="telemetry-datum"><span class="k">JD</span> <span class="v" id="rib-jd">—</span></span>
+        <span class="telemetry-datum"><span class="k">LST</span> <span class="v" id="rib-lst">—</span></span>
+      </div>
+      <div class="telemetry-group">
+        <span class="telemetry-datum"><span class="k">Luna</span> <span class="v" id="rib-moon">—</span></span>
+        <span class="telemetry-datum"><span class="k">Station</span> <span class="v" id="rib-loc">—</span></span>
+      </div>
+    </div>
+  </div>
+
+  <main id="main-content">
+    <!-- Editorial Folio Hero -->
+    <section class="hero-folio" id="top">
+      <div class="container hero-grid">
+        <div class="hero-copy">
+          <div class="eyebrow">Folio No. I · Open Static Astronomy Publication</div>
+          <h1 class="hero-title">A Living Observatory of <em>Celestial Mechanics</em>, Light &amp; Time</h1>
+          <p class="lead">
+            Compute J2000.0 planetary ephemerides across eight centuries, project live stereographic star charts for any coordinate on Earth, explore symplectic N-body choreography, and keep a private local-first observing log — running entirely inside your browser with zero backend servers and full offline resilience.
+          </p>
+          <div class="hero-actions">
+            <a class="btn btn--primary" href="#chapter-orrery">Enter the Orrery</a>
+            <a class="btn" href="#chapter-planisphere">Open Live Sky Chart</a>
+            <a class="btn btn--ghost" href="#chapter-colophon">GitHub Pages Architecture →</a>
+          </div>
+          <div class="hero-facts">
+            <div>
+              <div class="hero-fact-val">1600–2400</div>
+              <div class="hero-fact-label">Keplerian Ephemeris Span (AD)</div>
+            </div>
+            <div>
+              <div class="hero-fact-val">220+ / 45</div>
+              <div class="hero-fact-label">Hipparcos Stars &amp; Messier Objects</div>
+            </div>
+            <div>
+              <div class="hero-fact-val">0 Servers</div>
+              <div class="hero-fact-label">100% Static · Offline PWA Ready</div>
+            </div>
+          </div>
+        </div>
+
+        <figure class="engraving-frame" style="margin:0;">
+          <img
+            src="./assets/plates/celestial-sphere.webp"
+            alt="Copperplate astronomical engraving of a classical brass armillary sphere encircled by ecliptic degree rings and orbital ellipses"
+            width="1200"
+            height="900"
+            fetchpriority="high"
+          />
+          <figcaption class="engraving-caption">
+            <span>PLATE I · ARMILLARY SPHERE &amp; ECLIPTIC PROJECTION</span>
+            <span>J2000.0 EPOCH</span>
+          </figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <!-- ================================================================
+         CHAPTER I — LIVING HELIOCENTRIC ORRERY
+         ================================================================ -->
+    <section class="chapter-section" id="chapter-orrery" aria-labelledby="heading-orrery">
+      <div class="container">
+        <div class="chapter-header">
+          <div class="chapter-heading-group">
+            <div class="eyebrow">Chapter I · Orbital Ephemeris Engine</div>
+            <h2 id="heading-orrery">The Living Heliocentric Orrery</h2>
+            <p class="lead">
+              Every orbital ellipse is solved live from NASA/JPL J2000.0 mean elements and secular rates via Newton–Raphson iteration of Kepler’s equation <span class="mono">M = E − e·sin(E)</span>. Scrub time across centuries, inspect vis-viva velocities, or enable <em>Harmonices Mundi</em> acoustic intervals.
+            </p>
+          </div>
+          <div class="chapter-meta">
+            <div>DRAG TO PAN · SCROLL TO ZOOM · CLICK ANY WORLD</div>
+            <div>INCLUDES 1 CERES, 134340 PLUTO &amp; 1P/HALLEY</div>
+          </div>
+        </div>
+
+        <div class="instrument-layout">
+          <div class="stage-panel">
+            <div class="stage-toolbar">
+              <div style="display:flex;align-items:center;flex-wrap:wrap;gap:0.45rem;">
+                <button type="button" class="btn btn--sm btn--primary" id="orrery-play-btn" aria-pressed="true">❚❚ Pause</button>
+                <label class="sr-only" for="orrery-speed-select">Time simulation rate</label>
+                <select class="select" id="orrery-speed-select" style="width:auto;padding:0.32rem 0.55rem;font-size:0.76rem;">
+                  <option value="0">Live 1× UTC</option>
+                  <option value="1">1 day / sec</option>
+                  <option value="15">15 days / sec</option>
+                  <option value="60">60 days / sec</option>
+                  <option value="365">1 year / sec</option>
+                  <option value="-30">−30 days / sec (Reverse)</option>
+                </select>
+                <label class="sr-only" for="orrery-date-input">Jump to date</label>
+                <input type="date" class="input mono" id="orrery-date-input" min="1600-01-01" max="2400-12-31" style="width:auto;padding:0.3rem 0.55rem;font-size:0.76rem;" />
+              </div>
+
+              <div style="display:flex;align-items:center;flex-wrap:wrap;gap:0.45rem;">
+                <div class="segmented" id="orrery-scale-seg" role="group" aria-label="Orbital distance scale">
+                  <button type="button" data-scale="harmonic" aria-pressed="true">Harmonic</button>
+                  <button type="button" data-scale="inner" aria-pressed="false">Inner</button>
+                  <button type="button" data-scale="outer" aria-pressed="false">Outer</button>
+                </div>
+                <div class="segmented" id="orrery-frame-seg" role="group" aria-label="Reference frame">
+                  <button type="button" data-frame="sun" aria-pressed="true">Heliocentric</button>
+                  <button type="button" data-frame="earth" aria-pressed="false">Geocentric</button>
+                </div>
+                <button type="button" class="btn btn--sm" id="orrery-audio-btn" aria-pressed="false" title="Toggle Web Audio orbital harmonics">♫ Harmonics Off</button>
+              </div>
+            </div>
+
+            <div class="stage-canvas-wrap">
+              <canvas id="orrery-canvas" role="img" aria-label="Interactive Solar System Keplerian Orrery"></canvas>
+              <div class="canvas-hud-top">
+                <button type="button" class="btn btn--sm" id="orrery-zoom-in" aria-label="Zoom in">+</button>
+                <button type="button" class="btn btn--sm" id="orrery-zoom-out" aria-label="Zoom out">−</button>
+                <button type="button" class="btn btn--sm" id="orrery-reset-view">Reset</button>
+              </div>
+              <div class="canvas-hud" id="orrery-hud">Initializing Keplerian Ephemeris…</div>
+            </div>
+
+            <div class="stage-footer">
+              <div class="toggle-row">
+                <button type="button" class="toggle-chip" id="orrery-toggle-vectors" aria-pressed="true"><span class="dot"></span>Velocity Vectors</button>
+                <button type="button" class="toggle-chip" id="orrery-toggle-minor" aria-pressed="true"><span class="dot"></span>Ceres / Pluto / Halley</button>
+                <button type="button" class="toggle-chip" id="orrery-toggle-labels" aria-pressed="true"><span class="dot"></span>Labels</button>
+              </div>
+              <div style="display:flex;align-items:center;flex-wrap:wrap;gap:0.5rem;max-width:100%;">
+                <label class="field-label" for="orrery-epoch-select">Historical Epoch</label>
+                <select class="select" id="orrery-epoch-select" style="width:auto;max-width:100%;min-width:0;padding:0.3rem 0.55rem;font-size:0.76rem;"></select>
+              </div>
+            </div>
+          </div>
+
+          <aside class="dossier-panel" aria-label="Selected Celestial Body Telemetry">
+            <div>
+              <div class="field-label" style="margin-bottom:0.45rem;">Select Solar System Body</div>
+              <div class="body-strip" id="orrery-body-strip"></div>
+            </div>
+            <div id="orrery-dossier"></div>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================================================================
+         CHAPTER II — CELESTIAL PLANISPHERE & LIVE SKY CHART
+         ================================================================ -->
+    <section class="chapter-section" id="chapter-planisphere" aria-labelledby="heading-planisphere">
+      <div class="container">
+        <div class="chapter-header">
+          <div class="chapter-heading-group">
+            <div class="eyebrow">Chapter II · Stereographic Sky Cartography</div>
+            <h2 id="heading-planisphere">Celestial Planisphere &amp; Bortle Simulator</h2>
+            <p class="lead">
+              A live zenithal stereographic projection computed from your observatory’s latitude, longitude, and Local Sidereal Time. Stars are rendered with physically calibrated B−V blackbody colors, atmospheric refraction, and dynamic Bortle light-pollution filtering — exportable directly as archival PNG or scalable vector SVG.
+            </p>
+          </div>
+          <div class="chapter-meta">
+            <div>NORTH UP · EAST LEFT (LOOKING ZENITH)</div>
+            <div>CLIENT-SIDE HIGH-RES PNG &amp; VECTOR SVG EXPORT</div>
+          </div>
+        </div>
+
+        <div class="instrument-layout">
+          <div class="stage-panel">
+            <div class="stage-toolbar">
+              <div class="toggle-row">
+                <button type="button" class="toggle-chip" id="sky-toggle-con" aria-pressed="true"><span class="dot"></span>Constellations</button>
+                <button type="button" class="toggle-chip" id="sky-toggle-dso" aria-pressed="true"><span class="dot"></span>Messier / NGC</button>
+                <button type="button" class="toggle-chip" id="sky-toggle-mw" aria-pressed="true"><span class="dot"></span>Milky Way</button>
+                <button type="button" class="toggle-chip" id="sky-toggle-ecl" aria-pressed="true"><span class="dot"></span>Ecliptic &amp; Equator</button>
+                <button type="button" class="toggle-chip" id="sky-toggle-grid" aria-pressed="true"><span class="dot"></span>Alt-Az Grid</button>
+              </div>
+              <div style="display:flex;gap:0.4rem;">
+                <button type="button" class="btn btn--sm btn--brass" id="sky-export-svg">↓ Vector SVG</button>
+                <button type="button" class="btn btn--sm" id="sky-export-png">↓ 1800px PNG</button>
+              </div>
+            </div>
+
+            <div class="stage-canvas-wrap" style="display:flex;justify-content:center;padding-block:0.5rem;">
+              <canvas id="planisphere-canvas" role="img" aria-label="Interactive Stereographic Sky Planisphere"></canvas>
+              <div class="canvas-hud" id="sky-hud">Projecting celestial sphere…</div>
+            </div>
+
+            <div class="stage-footer">
+              <span>Hover or click any star, planet, Moon, or Messier object to inspect live horizontal &amp; J2000 coordinates.</span>
+              <span class="mono">Saemundsson Atmospheric Refraction Active</span>
+            </div>
+          </div>
+
+          <aside class="dossier-panel" aria-label="Observatory Coordinates and Sky Inspector">
+            <div class="field">
+              <label for="sky-observatory-select">Reference Observatory</label>
+              <select class="select" id="sky-observatory-select"></select>
+            </div>
+
+            <div class="field-row">
+              <div class="field">
+                <label for="sky-lat-input">Latitude (°N)</label>
+                <input type="number" step="0.01" min="-90" max="90" class="input mono" id="sky-lat-input" />
+              </div>
+              <div class="field">
+                <label for="sky-lon-input">Longitude (°E)</label>
+                <input type="number" step="0.01" min="-180" max="180" class="input mono" id="sky-lon-input" />
+              </div>
+            </div>
+
+            <div class="field">
+              <label for="sky-bortle-slider">
+                <span>Bortle Sky Darkness Scale</span>
+                <span class="mono" id="sky-bortle-val" style="color:var(--accent-brass);">Class 2</span>
+              </label>
+              <input type="range" id="sky-bortle-slider" min="1" max="9" step="1" value="2" />
+              <div style="display:flex;justify-content:space-between;font-family:var(--font-mono);font-size:0.65rem;color:var(--ink-muted);">
+                <span>1 · Pristine Dark</span>
+                <span>5 · Suburban</span>
+                <span>9 · City Core</span>
+              </div>
+            </div>
+
+            <div id="sky-inspector" style="padding-top:0.5rem;border-top:1px solid var(--rule-hairline);"></div>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================================================================
+         CHAPTER III — GRAVITATIONAL MECHANICS & HOHMANN TRANSFERS
+         ================================================================ -->
+    <section class="chapter-section" id="chapter-gravity" aria-labelledby="heading-gravity">
+      <div class="container">
+        <div class="chapter-header">
+          <div class="chapter-heading-group">
+            <div class="eyebrow">Chapter III · Symplectic Astrodynamics Studio</div>
+            <h2 id="heading-gravity">N-Body Gravitation &amp; Interplanetary Transfers</h2>
+            <p class="lead">
+              Experiment with a time-reversible symplectic Velocity-Verlet gravitational integrator conserving mechanical energy and angular momentum — or switch to the Hohmann Transfer Planner to calculate exact departure and capture <span class="mono">Δv</span> budgets across the Solar System.
+            </p>
+          </div>
+          <div class="chapter-meta">
+            <div>SYMPLECTIC VELOCITY-VERLET INTEGRATOR</div>
+            <div>CLICK &amp; DRAG TO SLINGSHOT CUSTOM BODIES</div>
+          </div>
+        </div>
+
+        <div class="tab-bar" role="tablist" aria-label="Astrodynamics laboratory modes">
+          <button type="button" class="tab-btn" role="tab" data-grav-tab="nbody" aria-selected="true" id="tab-nbody">N-Body Gravity Sandbox</button>
+          <button type="button" class="tab-btn" role="tab" data-grav-tab="hohmann" aria-selected="false" id="tab-hohmann">Hohmann Transfer Mission Planner</button>
+        </div>
+
+        <!-- Pane 1: N-Body Sandbox -->
+        <div id="grav-pane-nbody" role="tabpanel" aria-labelledby="tab-nbody">
+          <div class="instrument-layout">
+            <div class="stage-panel">
+              <div class="stage-toolbar">
+                <div style="display:flex;align-items:center;flex-wrap:wrap;gap:0.45rem;">
+                  <button type="button" class="btn btn--sm btn--primary" id="nbody-play-btn" aria-pressed="true">❚❚ Pause</button>
+                  <button type="button" class="btn btn--sm" id="nbody-reset-btn">↺ Reset</button>
+                  <button type="button" class="btn btn--sm btn--ghost" id="nbody-clear-trails">Clear Trails</button>
+                </div>
+                <div class="toggle-row">
+                  <button type="button" class="toggle-chip" id="nbody-toggle-potential" aria-pressed="true"><span class="dot"></span>Potential Field</button>
+                  <button type="button" class="toggle-chip" id="nbody-toggle-merge" aria-pressed="false"><span class="dot"></span>Inelastic Mergers</button>
+                </div>
+              </div>
+
+              <div class="stage-canvas-wrap">
+                <canvas id="nbody-canvas" role="img" aria-label="Interactive Symplectic N-Body Gravitational Sandbox"></canvas>
+                <div class="canvas-hud" id="nbody-hud">Symplectic Velocity-Verlet ready…</div>
+              </div>
+
+              <div class="stage-footer">
+                <span><strong>Slingshot Tool:</strong> Press &amp; drag anywhere on the stage to preview a live ballistic trajectory and release to launch.</span>
+                <span class="mono">Scroll wheel adjusts spatial scale</span>
+              </div>
+            </div>
+
+            <aside class="dossier-panel" aria-label="Gravity Simulation Parameters and Conservation Telemetry">
+              <div class="field">
+                <label for="nbody-preset-select">Choreography Preset</label>
+                <select class="select" id="nbody-preset-select"></select>
+              </div>
+
+              <p id="nbody-preset-desc" style="font-size:0.84rem;color:var(--ink-secondary);line-height:1.56;"></p>
+
+              <div class="field-row">
+                <div class="field">
+                  <label for="nbody-mass-select">Launch Body Mass</label>
+                  <select class="select" id="nbody-mass-select">
+                    <option value="0.0005">Test Probe (0.0005)</option>
+                    <option value="0.02" selected>Planetoid (0.02)</option>
+                    <option value="0.25">Gas Giant (0.25)</option>
+                    <option value="2.5">Companion Star (2.5)</option>
+                  </select>
+                </div>
+                <div class="field">
+                  <label for="nbody-speed-slider">Integration Rate</label>
+                  <input type="range" id="nbody-speed-slider" min="1" max="10" step="1" value="4" style="margin-top:0.65rem;" />
+                </div>
+              </div>
+
+              <div>
+                <h4 style="margin-bottom:0.55rem;">Conservation Telemetry</h4>
+                <div class="spec-grid" id="nbody-stats"></div>
+              </div>
+            </aside>
+          </div>
+        </div>
+
+        <!-- Pane 2: Hohmann Transfer Mission Planner -->
+        <div id="grav-pane-hohmann" role="tabpanel" aria-labelledby="tab-hohmann" hidden>
+          <div class="instrument-layout">
+            <div class="stage-panel">
+              <div class="stage-toolbar">
+                <div style="display:flex;align-items:center;flex-wrap:wrap;gap:0.6rem;">
+                  <label class="field-label" for="hohmann-from">Origin</label>
+                  <select class="select" id="hohmann-from" style="width:auto;padding:0.32rem 0.6rem;font-size:0.78rem;"></select>
+                  <span class="mono" style="color:var(--accent-brass);">→</span>
+                  <label class="field-label" for="hohmann-to">Destination</label>
+                  <select class="select" id="hohmann-to" style="width:auto;padding:0.32rem 0.6rem;font-size:0.78rem;"></select>
+                </div>
+                <span class="mono" style="font-size:0.72rem;color:var(--ink-muted);">μ☉ = 1.32712 × 10¹¹ km³/s²</span>
+              </div>
+
+              <div class="stage-canvas-wrap">
+                <canvas id="hohmann-canvas" role="img" aria-label="Animated Hohmann Interplanetary Transfer Orbit Diagram"></canvas>
+                <div class="canvas-hud" id="hohmann-hud">Computing transfer ellipse…</div>
+              </div>
+
+              <div class="stage-footer">
+                <span>Impulse burns <span class="mono">Δv₁</span> and <span class="mono">Δv₂</span> reflect heliocentric orbital insertion velocity differentials.</span>
+                <span class="mono">Coplanar Circularized Approximation</span>
+              </div>
+            </div>
+
+            <aside class="dossier-panel" id="hohmann-stats" aria-label="Hohmann Mission Delta-V Specifications"></aside>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================================================================
+         CHAPTER IV — LUNAR EPHEMERIS & SOLAR ANALEMMA ALMANAC
+         ================================================================ -->
+    <section class="chapter-section" id="chapter-almanac" aria-labelledby="heading-almanac">
+      <div class="container">
+        <div class="chapter-header">
+          <div class="chapter-heading-group">
+            <div class="eyebrow">Chapter IV · Selenography &amp; Solar Time</div>
+            <h2 id="heading-almanac">Lunar Phase Lithography &amp; Solar Analemma</h2>
+            <p class="lead">
+              A live mathematical lunar shadow terminator composited onto archival selenographic steel-plate lithography, paired with a full-year lunation calendar, Equation of Time harmonic decomposition, and civil/nautical/astronomical twilight bar.
+            </p>
+          </div>
+          <div class="chapter-meta">
+            <div>MEEUS PERIODIC LUNAR SERIES</div>
+            <div id="analemma-meta">—</div>
+          </div>
+        </div>
+
+        <div class="instrument-layout instrument-layout--even">
+          <!-- Lunar Panel -->
+          <div class="dossier-panel">
+            <div style="display:flex;flex-wrap:wrap;gap:1.35rem;align-items:center;">
+              <div style="flex-shrink:0;border:1px solid var(--rule-strong);padding:4px;background:var(--bg-canvas-sky);margin-inline:auto;">
+                <canvas id="moon-canvas" width="310" height="310" role="img" aria-label="Live Lunar Phase Render over Archival Selenographic Lithography"></canvas>
+              </div>
+              <div id="lunar-specs" style="flex:1;min-width:230px;display:flex;flex-direction:column;gap:0.75rem;"></div>
+            </div>
+
+            <div>
+              <div style="display:flex;justify-content:space-between;align-items:baseline;margin-bottom:0.6rem;">
+                <h4>Full Moon Lunations · <span id="lunation-year-label">2026</span></h4>
+                <span class="mono" style="font-size:0.7rem;color:var(--ink-muted);">Click any lunation to jump observatory</span>
+              </div>
+              <div class="lunation-grid" id="lunation-grid"></div>
+            </div>
+          </div>
+
+          <!-- Solar Analemma & Twilight Panel -->
+          <div class="dossier-panel">
+            <div>
+              <div class="eyebrow">Equation of Time &amp; Axial Obliquity</div>
+              <h3 style="margin-top:0.2rem;">Annual Solar Analemma &amp; Twilight Cycle</h3>
+            </div>
+
+            <div class="stage-canvas-wrap stage-canvas-wrap--paper" style="border:1px solid var(--rule-hairline);">
+              <canvas id="analemma-canvas" role="img" aria-label="Solar Analemma Figure-8 and Equation of Time Decomposition Chart"></canvas>
+            </div>
+
+            <div>
+              <div style="display:flex;justify-content:space-between;align-items:baseline;margin-bottom:0.4rem;">
+                <h4>24-Hour Daylight &amp; Twilight Balance</h4>
+                <span class="mono" style="font-size:0.68rem;color:var(--ink-muted);">Day · Civil (−6°) · Nautical (−12°) · Astro (−18°) · Night</span>
+              </div>
+              <div class="twilight-bar" id="twilight-bar" role="img" aria-label="24-hour proportion of daylight, twilight phases, and astronomical night"></div>
+            </div>
+
+            <div class="spec-grid" id="twilight-specs"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================================================================
+         CHAPTER V — LOCAL-FIRST FIELD OBSERVER'S JOURNAL
+         ================================================================ -->
+    <section class="chapter-section" id="chapter-journal" aria-labelledby="heading-journal">
+      <div class="container">
+        <div class="chapter-header">
+          <div class="chapter-heading-group">
+            <div class="eyebrow">Chapter V · Local-First IndexedDB Persistence</div>
+            <h2 id="heading-journal">Field Observer’s Journal &amp; Deep-Sky Catalog</h2>
+            <p class="lead">
+              Filter 45 iconic Messier and NGC targets by live altitude above your horizon right now, track observing progress, and archive sessions inside your browser’s private IndexedDB storage — with lossless JSON, Markdown, and CSV export and import.
+            </p>
+          </div>
+          <div class="chapter-meta">
+            <div>ZERO ACCOUNTS · ZERO CLOUD TRACKING</div>
+            <div id="catalog-progress-text">—</div>
+          </div>
+        </div>
+
+        <div class="instrument-layout instrument-layout--even">
+          <!-- Left: Deep-Sky "Visible Tonight" Catalog -->
+          <div class="dossier-panel">
+            <div style="display:flex;flex-wrap:wrap;gap:0.55rem;align-items:center;justify-content:space-between;">
+              <h3 style="font-size:1.35rem;">Messier &amp; NGC Catalog</h3>
+              <button type="button" class="toggle-chip" id="catalog-visible-only" aria-pressed="false">
+                <span class="dot"></span>Above 10° Now
+              </button>
+            </div>
+
+            <div class="field-row">
+              <div class="field">
+                <label for="catalog-search">Search Catalog</label>
+                <input type="search" class="input" id="catalog-search" placeholder="e.g. M31, Orion, Galaxy, Sco…" />
+              </div>
+              <div class="field">
+                <label for="catalog-type-filter">Object Class</label>
+                <select class="select" id="catalog-type-filter">
+                  <option value="all">All Deep-Sky Classes</option>
+                  <option value="galaxy">Galaxies</option>
+                  <option value="nebula">Nebulae &amp; Remnants</option>
+                  <option value="globular">Globular Clusters</option>
+                  <option value="open">Open Clusters</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="data-table-wrap" style="max-height:540px;overflow-y:auto;">
+              <table class="data-table">
+                <thead>
+                  <tr>
+                    <th>ID</th>
+                    <th>Object</th>
+                    <th>Mag</th>
+                    <th>Dist</th>
+                    <th>Alt Now</th>
+                    <th style="text-align:right;">Actions</th>
+                  </tr>
+                </thead>
+                <tbody id="catalog-tbody"></tbody>
+              </table>
+            </div>
+          </div>
+
+          <!-- Right: Field Log Form & Entries -->
+          <div class="dossier-panel">
+            <div style="display:flex;flex-wrap:wrap;gap:0.55rem;align-items:center;justify-content:space-between;">
+              <h3 style="font-size:1.35rem;">Observing Logbook</h3>
+              <div style="display:flex;flex-wrap:wrap;gap:0.35rem;">
+                <button type="button" class="btn btn--sm" id="journal-export-json">JSON</button>
+                <button type="button" class="btn btn--sm" id="journal-export-md">Markdown</button>
+                <button type="button" class="btn btn--sm" id="journal-export-csv">CSV</button>
+                <label class="btn btn--sm btn--brass" for="journal-import-input" style="cursor:pointer;">
+                  Import
+                  <input type="file" id="journal-import-input" accept="application/json,.json" class="sr-only" />
+                </label>
+              </div>
+            </div>
+
+            <form id="journal-form" style="display:flex;flex-direction:column;gap:0.7rem;padding-bottom:0.9rem;border-bottom:1px solid var(--rule-hairline);">
+              <div class="field-row">
+                <div class="field">
+                  <label for="journal-target">Celestial Target</label>
+                  <input type="text" class="input" id="journal-target" required placeholder="e.g. M42 — Great Orion Nebula" />
+                </div>
+                <div class="field">
+                  <label for="journal-instrument">Optical Instrument</label>
+                  <input type="text" class="input" id="journal-instrument" value="10×50 Binoculars" />
+                </div>
+                <div class="field">
+                  <label for="journal-seeing">Antoniadi Seeing</label>
+                  <select class="select" id="journal-seeing">
+                    <option value="5">5 / 5 · Crisp Steady Air</option>
+                    <option value="4" selected>4 / 5 · Good Transparency</option>
+                    <option value="3">3 / 5 · Moderate Rippling</option>
+                    <option value="2">2 / 5 · Turbulent</option>
+                    <option value="1">1 / 5 · Poor</option>
+                  </select>
+                </div>
+              </div>
+              <div class="field">
+                <label for="journal-notes">Field Notes (auto-stamped with current Observatory UTC, Station &amp; Bortle Class)</label>
+                <textarea class="textarea" id="journal-notes" placeholder="Describe aperture detail, averted vision contrast, companion stars, or sky transparency…"></textarea>
+              </div>
+              <div style="display:flex;justify-content:flex-end;">
+                <button type="submit" class="btn btn--primary">Record Session Locally</button>
+              </div>
+            </form>
+
+            <div class="journal-list" id="journal-entries"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ================================================================
+       CHAPTER VI / COLOPHON — FREE GITHUB PAGES ARCHITECTURE LEDGER
+       ================================================================ -->
+  <footer class="colophon-footer" id="chapter-colophon" role="contentinfo">
+    <div class="container">
+      <div class="colophon-grid">
+        <div>
+          <div class="eyebrow">Chapter VI · Colophon &amp; Static Craft</div>
+          <h2 style="margin-top:0.35rem;margin-bottom:0.85rem;">Engineered Strictly Within Free GitHub Pages Limits</h2>
+          <p style="font-size:0.88rem;color:var(--ink-secondary);max-width:56ch;">
+            <strong>EPHEMERIS</strong> demonstrates how far modern static web engineering can travel with zero server-side code, zero commercial telemetry, and zero third-party runtime APIs. Every ephemeris, sky projection, N-body orbit, SVG star chart, and IndexedDB observing log executes deterministically inside your browser.
+          </p>
+          <p style="font-size:0.86rem;color:var(--ink-secondary);max-width:56ch;">
+            Published directly from a Git branch (<span class="mono">main</span> → <span class="mono">/docs</span>) with zero custom GitHub Actions workflows. All asset paths are strictly relative (<span class="mono">./</span>), accompanied by <span class="mono">docs/.nojekyll</span>, a subpath-aware <span class="mono">404.html</span>, an offline Service Worker (<span class="mono">sw.js</span>), and zero symbolic links — keeping repository test scripts cleanly outside the published web root.
+          </p>
+          <div style="display:flex;flex-wrap:wrap;gap:0.6rem;margin-top:1.1rem;">
+            <button type="button" class="btn btn--primary" id="colophon-permalink-btn">Copy Observatory Permalink</button>
+            <a class="btn" href="#top">Back to Top ↑</a>
+          </div>
+        </div>
+
+        <div>
+          <h4 style="margin-bottom:0.65rem;">Live GitHub Pages Compliance Ledger</h4>
+          <ul class="ledger-list">
+            <li><span>Publishing Source</span><span class="ledger-val">Branch (main → /docs) · No Actions</span></li>
+            <li><span>Hosting Model</span><span class="ledger-val">100% Static HTML / CSS / ESM</span></li>
+            <li><span>Jekyll &amp; Symlink Safety</span><span class="ledger-val">docs/.nojekyll · 0 Symlinks</span></li>
+            <li><span>Published Payload Budget</span><span class="ledger-val" id="ledger-transfer">Checking…</span></li>
+            <li><span>Monthly Bandwidth Footprint</span><span class="ledger-val">~90,000+ visits / 100 GB</span></li>
+            <li><span>Subpath Deployment Scope</span><span class="ledger-val" id="ledger-base-path">/</span></li>
+            <li><span>Offline Service Worker</span><span class="ledger-val" id="ledger-sw-status">Checking…</span></li>
+            <li><span>GitHub Free Terms Compliance</span><span class="ledger-val">Open Educational · 0 Auth/Commerce</span></li>
+          </ul>
+        </div>
+
+        <figure class="engraving-frame colophon-plate-wrap" style="margin:0;">
+          <img
+            src="./assets/plates/astrolabe-plate.webp"
+            alt="Delicate line engraving of a classical brass planispheric astrolabe"
+            width="900"
+            height="900"
+          />
+          <figcaption class="engraving-caption">
+            <span>PLATE III · ASTROLABE</span>
+            <span>MIT</span>
+          </figcaption>
+        </figure>
+      </div>
+
+      <div class="colophon-bottom">
+        <span>EPHEMERIS — Open-Source Static Celestial Observatory · MIT License</span>
+        <span>Zero Cookies · Zero Trackers · Works Offline &amp; Under Any GitHub Pages Subpath</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Global Universal Command Palette (Cmd/Ctrl+K) -->
+  <div class="cmd-backdrop" id="cmd-backdrop" aria-hidden="true">
+    <div class="cmd-dialog" role="dialog" aria-modal="true" aria-label="Observatory Quick Search">
+      <div class="cmd-input-row">
+        <span class="mono" style="color:var(--accent-brass);">⌕</span>
+        <input type="text" class="cmd-input" id="cmd-input" placeholder="Jump to planet, star, Messier object, observatory, epoch, or theme…" autocomplete="off" />
+        <span class="cmd-kbd">ESC</span>
+      </div>
+      <div class="cmd-results" id="cmd-results"></div>
+      <div class="cmd-footer">
+        <span>↑↓ Navigate · ↵ Select</span>
+        <span>Client-Side Instant Index</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Notification Stack -->
+  <div class="toast-stack" id="toast-stack" aria-live="polite"></div>
+
+  <script type="module" src="./src/main.js"></script>
+</body>
+</html>
